@@ -2,6 +2,59 @@ import './artwork.js'
 import { tickets, venue } from './config.js'
 
 const select = selector => document.querySelector(selector)
+const title = select('#title')
+function fitTitle() {
+  for (const line of title.children) {
+    // Measure untransformed glyphs, including fallback fonts and Safari rounding.
+    const ratio = Math.min(1, (title.clientWidth - 2) / line.offsetWidth)
+    line.style.setProperty('--fit', String(ratio))
+  }
+}
+const titleObserver = new ResizeObserver(fitTitle)
+titleObserver.observe(title)
+for (const line of title.children) titleObserver.observe(line)
+fitTitle()
+
+async function revealHero() {
+  const splash = select('.splash')
+  if (!splash) return
+  const urls = new Set()
+  const pending = [
+    document.fonts.load('400 64px Bebas', title.textContent),
+    document.fonts.load('800 29px Manrope', 'Живые тропики'),
+  ]
+  // Read only painted first-screen layers. Vite resolves their production paths.
+  const critical = '.hero, .hero *, .vine, .down i, .paper, [data-art="arrows"] i'
+  for (const node of document.querySelectorAll(critical)) {
+    if (node instanceof HTMLImageElement) {
+      pending.push(node.decode())
+      continue
+    }
+    for (const pseudo of [null, '::before', '::after']) {
+      const style = getComputedStyle(node, pseudo)
+      if (pseudo && style.content === 'none') continue
+      for (const value of [style.backgroundImage, style.maskImage || style.webkitMaskImage]) {
+        for (const match of (value || '').matchAll(/url\(["']?([^"')]+)["']?\)/g)) urls.add(match[1])
+      }
+    }
+  }
+  for (const url of urls) {
+    const image = new Image()
+    image.src = url
+    pending.push(image.decode())
+  }
+  let timeout
+  await Promise.race([
+    Promise.allSettled(pending),
+    new Promise(resolve => { timeout = setTimeout(resolve, 7500) }),
+  ])
+  clearTimeout(timeout)
+  fitTitle()
+  splash.classList.add('ready')
+  setTimeout(() => splash.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360)
+}
+revealHero().catch(() => select('.splash')?.remove())
+
 const toggle = select('.toggle')
 const nav = select('#navigation')
 

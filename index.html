@@ -12,6 +12,16 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 <body id="top">
+  <div class="splash" role="status" hidden>
+    <div>Живые<br><span>тропики</span></div>
+    <i aria-hidden="true"></i>
+  </div>
+  <script>
+    // Keep the site accessible even if the application module fails to load.
+    const cover = document.querySelector('.splash')
+    cover.hidden = false
+    setTimeout(() => cover.remove(), 8500)
+  </script>
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="sky" aria-hidden="true"><div data-art="sky"></div></div>
@@ -32,8 +42,7 @@
         <img class="chameleon" src="/assets/figma/f95a4c6d0891b016.png" alt="Хамелеон держит в лапе золотой круг" fetchpriority="high">
         <div class="skin" aria-hidden="true"><div data-art="skin"></div></div>
         <div data-art="gold" aria-hidden="true"></div>
-        <div class="seal"><b>коллекция</b><span>со всех<br>континентов</span></div>
-        <div data-art="lettering" aria-hidden="true"></div>
+        <div data-art="lettering" role="img" aria-label="коллекция со всех континентов"></div>
       </div>
       <a href="#prices" class="hero-buy"><span>Купить билет</span><i data-art="button" aria-hidden="true"></i></a>
     </section>
