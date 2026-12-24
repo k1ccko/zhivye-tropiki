@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="341.191" height="348.5" viewBox="0 0 341.191 348.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 20" filter="url(#filter0_n_0_87)">
+<path d="M341 177C341 272.269 260.56 348.5 167.5 348.5C74.44 348.5 0 270.769 0 175.5C0 80.2309 83.94 0 177 0C270.06 0 345.5 78.5 341 177Z" fill="#EB9F58"/>
+<mask id="stroke0_0_87" fill="white">
+<path d="M341 177C341 272.269 260.56 348.5 167.5 348.5C74.44 348.5 0 270.769 0 175.5C0 80.2309 83.94 0 177 0C270.06 0 345.5 78.5 341 177Z"/>
+</mask>
+<path d="M341 177C341 272.269 260.56 348.5 167.5 348.5C74.44 348.5 0 270.769 0 175.5C0 80.2309 83.94 0 177 0C270.06 0 345.5 78.5 341 177Z" stroke-width="42" stroke="url(#paint0_linear_0_87)" mask="url(#stroke0_0_87)"/>
+</g>
+<defs>
+<filter id="filter0_n_0_87" x="0" y="0" width="341.191" height="348.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="8585" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(164, 62, 36, 0.3)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_87">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_0_87" x1="170.596" y1="2.75446e-06" x2="265" y2="334.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CE5E34"/>
+<stop offset="0.99387" stop-color="#EB6D3D"/>
+</linearGradient>
+</defs>
+</svg>

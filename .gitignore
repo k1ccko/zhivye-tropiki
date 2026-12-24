@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.qa/
+*.log
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+/docs/
+/references/
+/AGENTS.md
+/README.md
