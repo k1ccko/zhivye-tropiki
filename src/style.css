@@ -11,18 +11,68 @@
   font-weight: 200 800;
   font-display: swap;
 }
+/* Static Manrope subsets keep the diacritics at the requested weight in WebKit. */
+@font-face {
+  font-family: CyrillicMarks; font-weight: 300; font-display: swap;
+  src: url(/fonts/marks-300.ttf) format("truetype");
+  unicode-range: U+0401, U+0419, U+0439, U+0451;
+}
+@font-face {
+  font-family: CyrillicMarks; font-weight: 400; font-display: swap;
+  src: url(/fonts/marks-400.ttf) format("truetype");
+  unicode-range: U+0401, U+0419, U+0439, U+0451;
+}
+@font-face {
+  font-family: CyrillicMarks; font-weight: 500; font-display: swap;
+  src: url(/fonts/marks-500.ttf) format("truetype");
+  unicode-range: U+0401, U+0419, U+0439, U+0451;
+}
+@font-face {
+  font-family: CyrillicMarks; font-weight: 600; font-display: swap;
+  src: url(/fonts/marks-600.ttf) format("truetype");
+  unicode-range: U+0401, U+0419, U+0439, U+0451;
+}
+@font-face {
+  font-family: CyrillicMarks; font-weight: 700; font-display: swap;
+  src: url(/fonts/marks-700.ttf) format("truetype");
+  unicode-range: U+0401, U+0419, U+0439, U+0451;
+}
+@font-face {
+  font-family: CyrillicMarks; font-weight: 800; font-display: swap;
+  src: url(/fonts/marks-800.ttf) format("truetype");
+  unicode-range: U+0401, U+0419, U+0439, U+0451;
+}
 :root {
   --ink: #351b17;
   --brick: #ba371b;
   --cream: #fff4de;
   --sand: #ffd686;
   --wine: #6b1b10;
-  --display: Oswald, Bebas, Impact, sans-serif;
-  --wide: Unbounded, Manrope, sans-serif;
-  --condensed: "Suisse Int'l Condensed Trial", Manrope, sans-serif;
+  --display: Bebas, sans-serif;
+  --wide: Manrope, sans-serif;
+  --screen: CyrillicMarks, Screen, Manrope, sans-serif;
+  --condensed: CyrillicMarks, Condensed, Screen, Manrope, sans-serif;
+  font-synthesis: none;
   scroll-behavior: smooth;
 }
 * { box-sizing: border-box }
+span.breve {
+  display: inline;
+  position: relative;
+  font-family: Screen, Manrope, sans-serif;
+}
+.breve::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: .84em;
+  width: .32em;
+  height: .15em;
+  background: currentColor;
+  clip-path: polygon(0 0, 27% 0, 35% 33%, 50% 42%, 65% 33%, 73% 0, 100% 0, 94% 46%, 78% 84%, 50% 100%, 22% 84%, 6% 46%);
+}
+.breve.capital::after { bottom: 1.02em }
 body, h1, h2, h3, figure, p, dl, dd, ul { margin: 0 }
 body {
   container-type: inline-size;
@@ -45,7 +95,7 @@ h2, .facts strong {
   font: 400 calc(91 * var(--u))/1.11 var(--display);
   text-transform: uppercase;
   letter-spacing: .029em;
-  -webkit-text-stroke: .019em;
+
 }
 h2 span { display: block }
 .red { color: var(--brick) }
@@ -63,14 +113,18 @@ h2 span { display: block }
   display: grid; place-content: center; justify-items: center; gap: 30px;
   background: radial-gradient(ellipse at 80% 10%, #ec783e, #b6441e 43%, var(--wine));
   transition: opacity .35s ease;
+  isolation: isolate; contain: paint; will-change: opacity;
 }
 .splash.ready { opacity: 0; pointer-events: none }
-.splash div { font: 800 29px/.97 var(--wide); transform: scaleX(1.25) }
+.splash:not([hidden]) ~ main .hero-buy::before,
+.splash:not([hidden]) ~ main .down i { animation-play-state: paused }
+.splash div { font: 800 29px/.97 var(--wide); }
 .splash span { font-weight: 500 }
 .splash i { width: 164px; height: 2px; background: #ffffff42; overflow: clip }
 .splash i::before {
   content: ""; display: block; width: 55%; height: 100%; background: var(--sand);
   animation: loading 1s ease-in-out infinite alternate;
+  will-change: transform;
 }
 @keyframes loading { to { transform: translateX(82%) } }
 [data-art], .scene, .sky, .afterglow, .paper, .vine {
@@ -95,7 +149,7 @@ h2 span { display: block }
 }
 .hero::after {
   content: ""; position: absolute; pointer-events: none; inset: 0;
-  background: url(/assets/grain.svg); opacity: .8;
+  background: url(/assets/grain.webp); opacity: .8;
 }
 header, footer, nav { display: flex; align-items: center; justify-content: space-between }
 header {
@@ -104,13 +158,13 @@ header {
   background: url(/assets/figma/e00dfe0b1720db95.svg) center/100% 100% no-repeat;
   color: #9b311a;
 }
-.brand, .date { font: 800 calc(21.23 * var(--u))/1 var(--wide); transform: scaleX(1.25) }
+.brand, .date { font: 800 calc(21.23 * var(--u))/1 var(--wide); }
 .brand { transform-origin: left center }
 .date { transform-origin: right center; text-align: right }
 .brand span, .date span { font-weight: 500 }
 .date span { display: block; font-size: .94em; margin-top: .11em }
 header .brand span { color: transparent }
-header nav { font: 750 calc(22.3 * var(--u))/1.3 var(--condensed); color: #601a11; gap: calc(75 * var(--u)); letter-spacing: -.045em }
+header nav { font: 500 calc(22.3 * var(--u))/1.3 Screen, Manrope, sans-serif; color: #601a11; gap: calc(75 * var(--u)); letter-spacing: -.045em }
 nav a { padding-block: .45em }
 .toggle { display: none }
 h1 {
@@ -126,7 +180,7 @@ h1 span + span { margin-top: calc(-31 * var(--u)); font-size: .9908em; letter-sp
 .venue {
   display: flex; align-items: center; position: absolute; top: calc(636 * var(--u)); left: calc(145 * var(--u));
   color: #ffc8a9; font: 650 calc(21.23 * var(--u))/1.14 var(--wide);
-  transform-origin: left; transform: scaleX(1.18); padding-left: 1.4em;
+  transform-origin: left; padding-left: 1.4em;
 }
 .venue::before {
   content: ""; position: absolute; left: -.5em; width: 1.7em; aspect-ratio: 1;
@@ -142,12 +196,12 @@ h1 span + span { margin-top: calc(-31 * var(--u)); font-size: .9908em; letter-sp
 .hours span + span { margin-top: calc(14 * var(--u)); justify-content: end }
 .hours span:first-child::after, .hours span + span::before { content: ""; flex: 1; height: .03em; background: currentColor }
 .hours::after { opacity: .2; background-image: url(/assets/figma/4e53c0426e8c2ad7.svg) }
-.chameleon, .skin::before, .skin > div::before {
+.chameleon, .skin-tint, .skin::before, .skin > div::before {
   position: absolute; width: 2002.5em; height: 1335em; top: 153em; left: 589em; transform: scaleX(-1);
 }
 .skin {
   transform: scaleX(-1); transform-origin: 1590.25em center;
-  mask: url(/assets/figma/5cab83bf4d53fb73.png) 589em 153em/2002.5em 1335em no-repeat;
+  mask: url(/assets/figma/skin-alpha.webp) 589em 153em/2002.5em 1335em no-repeat;
 }
 .skin > div { transform: scaleX(-1); transform-origin: 1590.25em center; opacity: .8 }
 /* The two exported glyph masks already contain the complete inscription. */
@@ -193,15 +247,14 @@ h1 span + span {
 
 .skin::before { content: ""; background: url(/assets/figma/f95a4c6d0891b016.png) center/cover; transform: none }
 .scene .skin { filter: saturate(1.25) contrast(1.08) }
-h2 { scale: 1.19 1.08; transform-origin: left top; width: max-content }
-.facts strong { transform: scale(1.17, 1.12) }
+h2 { transform-origin: left top; width: max-content }
 .skin::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 500em 430em at 1430em 310em, #fffacc 10%, #ffad5288 46%, transparent 90%),
               radial-gradient(ellipse 680em 370em at 1510em 1120em, #8b241488, transparent 95%);
   mix-blend-mode: screen;
 }
-.facts strong span { font: 800 .65em Manrope, sans-serif; vertical-align: .17em; -webkit-text-stroke: 0 }
+.facts strong span { font: 800 .39em Manrope, sans-serif; text-transform: none; letter-spacing: 0; -webkit-text-stroke: 0 }
 
 /* Paper panel and animal cutouts */
 #about { height: calc(1146 * var(--u)); color: var(--ink); isolation: isolate; font-size: var(--u) }
@@ -229,6 +282,67 @@ h2 { scale: 1.19 1.08; transform-origin: left top; width: max-content }
 .down i:nth-child(2) { --arrow: url(/assets/figma/9be5e7b47d8a8870.png); width: 38em; left: 52em; top: 25em; opacity: .7 }
 .down i:nth-child(3) { --arrow: url(/assets/figma/59a722b43353d12d.png); width: 23em; left: 59.5em; top: 16em; opacity: .4 }
 .vine { width: 1162.76em; left: -413.43em; top: -160.82em; rotate: -19.18deg }
+.vine-branch { aspect-ratio: 2169 / 725; bottom: auto }
+.vine-branch img { position: absolute; inset: 0; width: 100%; height: 100% }
+.eye-detail { position: absolute; transform: scaleX(-1); pointer-events: none }
+.skin-tint, .far-eye-tint { display: none }
+.far-eye-tint { position: absolute; left: 1046.62em; top: 345.95em; width: 92.56em; height: 164.27em; transform: scaleX(-1); pointer-events: none }
+@media (prefers-reduced-motion: no-preference) {
+  .awaiting-reveal:not(:focus-within) { opacity: 0 }
+  .hero:not(.introduced) :is(.skin-tint, .far-eye-tint) {
+    display: block;
+    /* Mask and colour are baked into the transparent overlay. The original
+       photo stays opaque underneath, including the eye and the branch. */
+    will-change: opacity;
+  }
+  /* Tint the eye in place rather than putting a static iris above the moving
+     canvas. The small feathered colour layer keeps the real pupil and texture
+     visible, and uses the exact same timeline as the body. */
+  .hero:not(.introduced) .scene::after {
+    content: ""; position: absolute; pointer-events: none;
+    /* Match the eye opening in camouflage.webp. Finish the feather
+       inside the box so no straight edge can clip the tint. */
+    left: 1249em; top: 350em; width: 212em; height: 232em;
+    background: #d56e46;
+    mask-image: radial-gradient(ellipse closest-side, #000 73%, #000e 78%, #0006 86%, transparent 96%);
+    mix-blend-mode: color;
+    will-change: opacity;
+  }
+  .hero.introducing :is(.skin-tint, .far-eye-tint),
+  .hero.introducing .scene::after { animation: camouflage 2s cubic-bezier(.36,0,.4,1) both }
+  @keyframes camouflage {
+    0%, 34% { opacity: 1 }
+    100% { opacity: 0 }
+  }
+  .scene { isolation: isolate }
+  /* The fourth gold layer is the original SVG face mask below the type. */
+  .hero.live [data-art="gold"] > i:nth-child(4)::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(112deg, transparent 33%, #fff4bf14 45%, #fffbe14d 50%, #fff1ae12 54%, transparent 62%);
+    animation: gold-reflection 9.6s ease-in-out infinite;
+  }
+  .vine-branch .vine-connected {
+    transform-origin: 9% 27%;
+    animation: vine-breeze 5.2s ease-in-out infinite;
+    rotate: calc((var(--wind, 0) + var(--draft, 0)) * 1.15deg);
+    transition: rotate .55s ease-out;
+    will-change: transform;
+  }
+  .hero.resting [data-art="gold"] > i:nth-child(4)::after,
+  .vine-branch.resting .vine-connected { animation-play-state: paused }
+}
+@keyframes gold-reflection {
+  0%, 19% { transform: translateX(-92%); opacity: 0 }
+  23% { opacity: .9 }
+  33% { opacity: .85 }
+  38%, 100% { transform: translateX(94%); opacity: 0 }
+}
+@keyframes vine-breeze {
+  0%, 100% { transform: rotate(0deg) skewY(0deg) }
+  28% { transform: rotate(1.7deg) skewY(.35deg) }
+  57% { transform: rotate(-1.1deg) skewY(-.22deg) }
+  78% { transform: rotate(.5deg) skewY(.12deg) }
+}
 .raccoon, .monkey { position: absolute; pointer-events: none }
 .raccoon { inset: 0 }
 .raccoon img { position: absolute; left: 20em; top: 117em; width: 559.77em }
@@ -262,23 +376,63 @@ h2 { scale: 1.19 1.08; transform-origin: left top; width: max-content }
 .facts strong { display: block; font-size: calc(55 * var(--u)); line-height: 1.236; color: var(--brick); margin-bottom: calc(11 * var(--u)) }
 
 /* Gallery */
-#gallery { min-height: calc(1076 * var(--u)); padding-top: calc(80 * var(--u)) }
-.gallery-head { display: flex; justify-content: space-between; align-items: flex-start }
-.gallery-head h2 { font-size: calc(97 * var(--u)); line-height: 1.206 }
+#animals { min-height: calc(1076 * var(--u)); padding-top: calc(80 * var(--u)) }
+.animals-head { display: flex; justify-content: space-between; align-items: flex-start }
+.animals-head h2 { font-size: calc(97 * var(--u)); line-height: 1.206 }
 .all {
   margin-top: calc(28 * var(--u)); width: calc(398 * var(--u)); height: calc(86 * var(--u)); font-size: calc(29 * var(--u));
   color: var(--cream); background: transparent; border: max(1px, calc(2 * var(--u))) solid #fff4debf; gap: .55em;
 }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(36 * var(--u)); margin-top: calc(77 * var(--u)) }
-.photo { display: block; width: 100%; aspect-ratio: 528/491; overflow: hidden; border-radius: calc(36 * var(--u)); cursor: zoom-in }
+.cards {
+  --gap: calc(36 * var(--u));
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap); margin-top: calc(77 * var(--u)); overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.cards article { min-width: 0; scroll-snap-align: start; overflow-wrap: anywhere }
+.cards button:focus-visible { outline-offset: -5px; outline-color: white }
+div.photo { cursor: default; background: #fff4de14; border: 1px solid #fff4de38 }
+.catalog-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 24px auto 36px }
+.catalog-controls output { min-width: 6em; text-align: center; font: 600 16px var(--screen); color: var(--cream) }
+.catalog-controls button {
+  display: grid; place-items: center; padding: 0; width: 48px; height: 48px; border-radius: 50%;
+  color: var(--brick); background: var(--cream); box-shadow: 0 5px 14px #430d0640;
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.catalog-controls svg {
+  width: 24px; height: 24px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.catalog-controls button:disabled { background: #fff4de22; color: #fff4de99; box-shadow: inset 0 0 0 1px #fff4de61; cursor: default }
+@media (hover: hover) {
+  .catalog-controls button:enabled:hover { background: var(--sand); transform: translateY(-2px); box-shadow: 0 7px 18px #430d0655 }
+}
+.catalog-controls button:enabled:active { transform: scale(.94); background: var(--sand); box-shadow: 0 2px 6px #430d0633 }
+.cards, .cards .photo { cursor: grab; -webkit-user-select: none; user-select: none }
+.cards.dragging { scroll-snap-type: none }
+.cards.dragging, .cards.dragging .photo { cursor: grabbing }
+@media (min-width: 600px) and (max-width: 1100px) {
+  #catalog { --gap: 3vw; margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; gap: var(--gap); grid-auto-columns: calc((100% - var(--gap)) / 2) }
+}
+.photo { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: calc(36 * var(--u)); cursor: zoom-in }
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s }
+.photo img[src$="/chameleon.webp"] { object-position: 50% 35% }
+.photo img[src$="/crocodile.webp"], .photo img[src$="/anaconda.webp"],
+.photo img[src$="/gecko.webp"], .photo img[src$="/savannah.webp"] { object-position: left }
+.photo img[src$="/macaw.webp"], .photo img[src$="/cockatoo.webp"] { object-position: right }
 h3 { margin: calc(29 * var(--u)) 0 calc(19 * var(--u)); color: var(--sand); font-size: calc(46 * var(--u)); line-height: 1.304; letter-spacing: -.04em; font-weight: 800 }
 .cards p { font-size: calc(28 * var(--u)); line-height: 1.357; letter-spacing: -.017em; max-width: calc(523 * var(--u)) }
 
 /* Excursions */
 #tours { min-height: calc(625 * var(--u)); padding: calc(65 * var(--u)) 0 calc(42 * var(--u)) calc(108 * var(--u)) }
-.monkey { left: 982em; top: -28em; width: 830em }
-.monkey img { width: 100%; position: relative }
+.monkey { right: 106em; bottom: 56em; width: 765em; filter: drop-shadow(0 10em 9em #34130022) }
+#tours::after {
+  content: ""; position: absolute; pointer-events: none; bottom: -7%; left: -1.724%; width: 103.448%; height: calc(195 * var(--u));
+  background: url(/assets/figma/tour-edge.svg) center/100% 100% no-repeat;
+}
+#tours > * { z-index: 1 }
+#tours .schedule { position: relative }
+.monkey img { width: 100%; height: auto; position: relative }
 #tour-title {
   font-size: calc(84 * var(--u)); line-height: 1.262; padding-left: calc(99 * var(--u)); margin-bottom: calc(47 * var(--u));
   background: url(/assets/figma/c87735f5c9f25338.svg) calc(-5 * var(--u)) calc(19 * var(--u))/calc(64.62 * var(--u)) no-repeat,
@@ -290,27 +444,75 @@ h3 { margin: calc(29 * var(--u)) 0 calc(19 * var(--u)); color: var(--sand); font
   width: calc(855 * var(--u)); margin-top: calc(44 * var(--u)); border-top: calc(2 * var(--u)) solid #351b1724;
   padding-top: calc(26 * var(--u)); font-weight: 700; font-size: calc(28 * var(--u)); line-height: 1.429; color: #704d42;
 }
-.schedule strong { display: block; font-weight: 800; font-size: calc(36 * var(--u)); line-height: 1.333; color: var(--brick); margin-bottom: calc(6 * var(--u)) }
+.schedule strong { display: block; font-weight: 800; font-size: calc(41 * var(--u)); line-height: 1.333; color: var(--brick); margin-bottom: calc(6 * var(--u)) }
 
-/* Ticket */
-#prices { display: flex; align-items: flex-start; justify-content: space-between; padding-top: calc(122 * var(--u)); min-height: calc(697 * var(--u)) }
-#prices-title { margin-top: calc(30 * var(--u)); font-size: calc(100 * var(--u)); line-height: 1.1 }
-#prices-title span:last-child { color: var(--sand) }
+/* Tickets */
+#prices { padding-top: calc(190 * var(--u)) }
+#prices-title {
+  position: relative; margin-bottom: calc(124 * var(--u)); font-size: calc(99 * var(--u)); line-height: 1.1;
+  isolation: isolate;
+}
+#prices-title span { display: inline; color: #fff5ac }
+#prices-title::before {
+  content: "₽" / ""; position: absolute; left: -.05em; top: -.82em; rotate: -22deg; z-index: -1;
+  font: 800 1.15em/1 Manrope, sans-serif; color: #fff7ab; text-shadow: 0 0 .58em #ffae5d;
+}
 .ticket {
-  width: calc(913 * var(--u)); padding: calc(43 * var(--u)) calc(57 * var(--u)) calc(42 * var(--u)); color: var(--ink);
-  background: url(/assets/figma/b727a875ede6e9ea.svg) center/100% 100% no-repeat;
+  --pad: calc(76 * var(--u)); --gap: calc(41 * var(--u)); --cut: calc(26 * var(--u));
+  width: calc(872 * var(--u)); margin: auto; padding: calc(42 * var(--u)) var(--pad);
+  font-size: calc(35 * var(--u)); font-weight: 700; color: var(--ink);
+  border-radius: calc(38 * var(--u)); background: white; position: relative;
 }
-.ticket dl { font-size: calc(35 * var(--u)); font-weight: 700; line-height: 1.314 }
-.ticket dl div { display: flex; align-items: center; justify-content: space-between; gap: .6em }
-.ticket dl div + div { margin-top: calc(26 * var(--u)) }
-.ticket dl div:last-child { font-size: calc(38 * var(--u)); font-weight: 800; margin-top: calc(81 * var(--u)); position: relative }
-.ticket dl div:last-child::before {
-  content: ""; position: absolute; top: calc(-38 * var(--u)); left: calc(-17 * var(--u)); width: calc(832 * var(--u)); height: calc(2.3 * var(--u));
-  background: url(/assets/figma/f5180a425106672a.svg) center/100% 100% no-repeat;
+.ticket + .ticket { margin-top: calc(116 * var(--u)) }
+.ticket dl { position: relative; padding-bottom: var(--gap); margin-bottom: var(--gap) }
+.ticket dl::before, .ticket dl::after { content: ""; position: absolute }
+.ticket dl::before {
+  inset: auto calc(-1 * var(--pad)) calc(-1 * var(--cut)); height: calc(2 * var(--cut));
+  background: radial-gradient(circle at left, var(--wine) calc(var(--cut) - .5px), transparent var(--cut)),
+              radial-gradient(circle at right, var(--wine) calc(var(--cut) - .5px), transparent var(--cut));
 }
-dd { font-weight: 800; white-space: nowrap }
-.ticket dl div:last-child dd { color: var(--brick) }
-.purchase { width: 100%; margin-top: calc(35 * var(--u)); height: calc(91 * var(--u)); font-size: calc(32 * var(--u)) }
+.ticket dl::after {
+  height: 1.5px; inset: auto calc(-.43 * var(--pad)) 0;
+  background: repeating-linear-gradient(90deg, #d59c77 0 .34em, transparent .34em .6em);
+}
+.ticket dl div { display: flex; justify-content: space-between; gap: .35em }
+.ticket dl div + div { margin-top: .72em }
+.ticket dt, .ticket strong { color: var(--brick) }
+.ticket small { font-size: max(.45em, 11.5px); color: #707070; font-weight: 600; letter-spacing: -.025em }
+.ticket dd { white-space: nowrap; font-weight: 800; letter-spacing: -.055em }
+.ticket p { font-size: .76em; line-height: 1.35; min-height: 2.7em; letter-spacing: -.025em }
+.purchase {
+  display: flex; width: calc(315 * var(--u)); height: max(46px, calc(80 * var(--u)));
+  margin: calc(24 * var(--u)) auto 0; font-size: max(15px, calc(22 * var(--u))); font-weight: 400;
+  position: relative; padding-right: max(42px, calc(65 * var(--u))); background: linear-gradient(155deg,#292523,#704c40);
+}
+.purchase::after {
+  content: "→"; position: absolute; right: 4px; height: calc(100% - 8px); aspect-ratio: 1;
+  display: grid; place-content: center; border-radius: 50%; color: #694339; background: white;
+}
+
+/* Visitor screenshots and their readable transcriptions */
+#reviews { width: calc(1756 * var(--u)); margin: auto; padding: calc(111 * var(--u)) 0 calc(120 * var(--u)); text-align: center }
+#reviews-title, .read-more {
+  width: auto; font: 800 calc(58 * var(--u))/1.18 Manrope, sans-serif; letter-spacing: -.055em;
+  scale: none; -webkit-text-stroke: 0; text-transform: none;
+}
+#reviews-title::after {
+  content: ""; display: block; margin: .25em auto 0; width: 0;
+  border: .28em solid transparent; border-top: .49em solid #fff9b4; filter: drop-shadow(0 0 .28em #ffb050);
+}
+.review-grid { display: grid; grid-template-columns: 933fr 775fr; gap: calc(48 * var(--u)); margin: calc(50 * var(--u)) 0 calc(62 * var(--u)) }
+.review-grid > div { display: grid; align-content: space-between; gap: 1px; min-width: 0 }
+.review { display: block; width: 100%; min-width: 0; cursor: zoom-in; border-radius: calc(26 * var(--u)); background: #222 }
+.review img { width: 100%; height: auto }
+.review .review-text { display: none }
+.read-more span { color: #fff7ad; text-decoration: underline; text-underline-offset: .12em }
+.read-more:hover span { color: white }
+#reader { width: min(92vw, 680px); background: #222; color: white; text-align: left; padding-top: 64px }
+#reader > div { position: relative; overflow: auto; max-height: 70dvh; overscroll-behavior: contain }
+.review-text { display: block; padding: 20px; font: 500 16px/1.5 Manrope,sans-serif; white-space: pre-line }
+.review-text b { display: block; color: white; margin-bottom: .35em }
+.review-text + .review-text { border-top: 1px solid #fff3 }
 
 /* Route and map */
 #route { display: flex; justify-content: space-between; padding: calc(32 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u)) calc(100 * var(--u)) }
@@ -361,6 +563,15 @@ footer .date { font-size: calc(27 * var(--u)) }
 footer nav { gap: calc(94 * var(--u)); font-weight: 700; font-size: calc(26 * var(--u)) }
 
 
+#about, #animals, #tours, #prices { font-family: var(--condensed) }
+#reviews-title, .read-more { font-family: var(--screen); font-weight: 600 }
+.intro .lead, .facts li, .ticket, .hero-buy span { font-weight: 600 }
+.ticket small, .schedule, header nav, .all { font-weight: 500 }
+h3, .ticket strong, .ticket dd, .schedule strong, .hours { font-weight: 700 }
+.cards p { font-weight: 400 }
+.purchase { font-weight: 300 }
+.facts strong span { font-family: var(--condensed); font-weight: 700 }
+
 /* Interaction and native dialogs */
 html:has(dialog[open]) { overflow: hidden }
 dialog { border: 0; padding: 0; color: var(--ink); text-align: center; border-radius: 24px; max-width: 92vw }
@@ -408,6 +619,13 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   .panel { width: calc(1856 * var(--u)) }
   #about { width: var(--page) }
 
+  .intro h2, #route-title { font-size: calc(104 * var(--u)); line-height: 1 }
+  .animals-head h2 { font-size: calc(115 * var(--u)); line-height: 1.02 }
+  #tour-title { font-size: calc(100 * var(--u)); line-height: 1.06 }
+  #prices-title { font-size: calc(119 * var(--u)); line-height: 1 }
+  .facts strong { font-size: calc(62 * var(--u)) }
+  #prices-title::before { top: -.59em }
+  .ticket small { letter-spacing: -.035em }
   /* The first frame spans the window independently of the content grid. */
   .hero, #about {
     --frame: calc(100cqw / 1920);
@@ -441,11 +659,11 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
     height: max(51px, min(93 * var(--u), .095 * var(--stage)));
   }
   header nav {
-    position: absolute; left: 50%; translate: -50% 0;
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
     font-size: clamp(14px, 22.3 * var(--frame), 2.6svh);
-    font-weight: 700; white-space: nowrap; word-spacing: .12em;
+    white-space: nowrap; word-spacing: .12em;
   }
-  h1 { --u: var(--title-unit); top: var(--title-y); left: 7.45%; scale: .973 1; transform-origin: left center }
+  h1 { font-size: calc(198 * var(--title-unit)); --u: var(--title-unit); top: var(--title-y); left: 7.45%; transform-origin: left center }
   .venue { font-size: max(14px, 21.23 * var(--title-unit)); top: calc(var(--title-y) + 375 * var(--title-unit)) }
   .hours { --u: var(--title-unit); left: 7.5%; top: calc(.695 * var(--stage)) }
 
@@ -499,10 +717,13 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   .cards p, .schedule, .address p, address, #tours p, footer nav { font-size: max(15px, calc(30 * var(--u))) }
   .actions a, .all { font-size: max(14px, calc(29 * var(--u))); min-height: 44px }
   .hero-buy span { font-size: max(16px, 31.34em) }
-  #gallery { padding-bottom: calc(65 * var(--u)) }
+  .ticket small { display: block; font-size: 13px }
+  #animals { padding-bottom: calc(65 * var(--u)) }
 }
 
 @media (max-width: 900px) {
+  /* The desktop grading layer has zero height in this layout. */
+  .scene .skin { display: none; mask: none }
   .wide { margin-inline: 6vw }
   .panel { margin-inline: 3vw; border-radius: 24px }
   h2 { font-size: clamp(32px, 8.8vw, 58px); width: auto; scale: none; line-height: 1.03 }
@@ -510,7 +731,7 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   header {
     left: 4%; width: 92%; height: 58px; top: 18px; background: white; padding: 0 7px 0 16px; border-radius: 19px;
   }
-  .brand, .date { font-size: clamp(14px, 3.75vw, 19px); line-height: 1.05; transform: scaleX(1.15) }
+  .brand, .date { font-size: clamp(14px, 3.75vw, 19px); line-height: 1.05; }
   header .brand span { color: inherit }
   header .date { text-align: center; transform-origin: center }
   .toggle { display: grid; order: 1; width: 46px; height: 46px; place-content: center; gap: 6px }
@@ -527,15 +748,19 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   .sky {
     font-size: min(.123vw, .63px); width: 1920em; height: 1108em;
     left: auto; top: 28%; right: -10%; mask: linear-gradient(transparent, black 35%);
+    /* The mobile light layers share a fixed aspect ratio. Composite them once. */
+    background: var(--wine) url(/assets/figma/sky-light.webp) center/100% 100% no-repeat;
+    filter: none;
   }
+  .sky::before, .sky [data-art="sky"] { display: none }
   .hero { background: radial-gradient(ellipse at 100% 53%, #ffad63, #b6441e 54%, #6b1b10 94%) }
   h1 {
-    left: 5%; right: 5%; top: 100px; font-size: min(18cqw, 107px);
+    left: 5%; right: 5%; top: 100px; font-size: min(17.6cqw, 107px);
     line-height: .87; letter-spacing: -.032em; font-synthesis: none;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
   h1 span, h1 span + span {
-    width: max-content; margin: 0; transform: scaleX(var(--fit, 1));
+    width: max-content; margin: 0;
     background-image: linear-gradient(90deg, #f8d5be, white 36%);
     -webkit-background-clip: text;
   }
@@ -582,10 +807,10 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   .facts li + li { border-top: 1px solid #b6673a47 }
   .facts li + li::before { display: none }
   .facts strong { margin-bottom: 3px; font-size: clamp(22px, 5.8vw, 37px); transform: none; line-height: 1.04 }
-  #gallery { min-height: 0; padding: 38px 0 44px }
-  .gallery-head { display: contents }
-  #gallery { display: flex; flex-direction: column }
-  #gallery-title { font-size: min(11.9vw, 70px); line-height: 1.02; text-wrap: balance }
+  #animals { min-height: 0; padding: 38px 0 44px }
+  .animals-head { display: contents }
+  #animals { display: flex; flex-direction: column }
+  #animals-title { font-size: min(11.9vw, 70px); line-height: 1.02; text-wrap: balance }
   .all { order: 1; width: 100%; height: 54px; margin-top: 26px; font-size: 16px }
   .cards {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80vw;
@@ -593,15 +818,9 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
     overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
     scroll-snap-type: x mandatory; scroll-padding-inline: 6vw;
   }
-  .cards article { min-width: 0; scroll-snap-align: start; scroll-snap-stop: always }
-  .slide-dots { display: flex; justify-content: center; margin: 4px 0 -18px }
-  .slide-dots button { display: grid; place-items: center; width: 36px; height: 40px }
-  .slide-dots button::before {
-    content: ""; width: 7px; height: 7px; border-radius: 8px;
-    background: #fff5; transition: width .2s, background .2s;
-  }
-  .slide-dots [aria-current="true"]::before { width: 22px; background: var(--sand) }
-  .photo { aspect-ratio: 1.22; border-radius: 21px }
+
+  .catalog-controls { margin: 14px auto 0 }
+  .photo { border-radius: 21px }
   h3 { font-size: 27px; margin: 13px 0 5px }
   .cards p { max-width: none; font-size: 16px; line-height: 1.4 }
   #tours { padding: 30px 6vw 0; display: flex; flex-direction: column }
@@ -610,15 +829,27 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   #tours p + p { margin-top: 14px }
   .schedule { width: auto; padding-top: 18px; margin-top: 22px; font-size: clamp(15px, 3.8vw, 19px) }
   .schedule strong { font-size: clamp(19px, 5vw, 25px); margin-bottom: 3px }
-  .monkey { order: 1; position: relative; left: auto; top: auto; font-size: min(.09vw, .54px); width: 830em; margin: 0 auto 10px }
-  #prices { display: block; padding: 43px 0; min-height: 0 }
-  #prices-title { margin: 0 0 24px; line-height: 1.01; font-size: min(13vw, 70px) }
-  .ticket { width: 100%; padding: 22px 5vw; font-size: clamp(15px, 4.1vw, 22px) }
-  .ticket dl { font-size: inherit; line-height: 1.3 }
-  .ticket dl div + div { margin-top: 14px }
-  .ticket dl div:last-child { margin-top: 46px; font-size: 1.04em }
-  .ticket dl div:last-child::before { width: 100%; left: 0; top: -24px; height: 2px }
-  .purchase { margin-top: 18px; height: 52px; font-size: 17px }
+  .monkey { order: 1; position: relative; inset: auto; font-size: min(.09vw, .54px); width: 830em; margin: 0 auto 10px }
+  #tours::after { height: 74px; bottom: -16px }
+  #prices { padding-top: 77px }
+  #prices-title { margin-bottom: 32px; font-size: min(10.2vw, 66px); line-height: 1.09; scale: none; text-wrap: balance }
+  .ticket {
+    --pad: 6vw; --cut: 13px; --gap: 23px;
+    width: 100%; padding-block: 24px; border-radius: 22px; font-size: clamp(17px, 4.6vw, 25px);
+  }
+  .ticket + .ticket { margin-top: 28px }
+  .ticket small { display: block; font-size: max(.6em, 12px); line-height: 1.3; margin-top: 4px }
+  .ticket p { min-height: 0; font-size: max(.76em, 14px) }
+  .ticket br { display: none }
+  .purchase { margin-top: 22px; width: min(100%, 220px); height: 52px; font-size: 17px }
+  #reviews { padding: 48px 0; width: 88% }
+  #reviews-title, .read-more { font-size: clamp(23px, 6.5vw, 36px) }
+  .review-grid { display: block; margin: 20px 0 }
+  .review-grid > div + div, .review:nth-child(n+3), .review img { display: none }
+  .review-grid > div { gap: 12px }
+  .review { border-radius: 20px }
+  .review .review-text { display: block; text-align: left; font-size: 15px; padding: 18px }
+  footer nav { flex-wrap: wrap }
   #route { padding: 28px 3vw 3vw; display: block }
   .address { padding: 0 3vw }
   #route-title { font-size: min(12vw, 66px); line-height: 1.03 }
@@ -642,9 +873,6 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   .scene { left: calc(50% - 1050em) }
   .intro h2 { font-size: 9vw }
   .cards p { font-size: 18px }
-  .ticket { padding: 34px 6vw }
-  .ticket dl div:last-child { margin-top: 56px }
-  .ticket dl div:last-child::before { top: -29px }
 }
 @media (max-width: 640px) {
   #viewer[open] { grid-template-columns: auto auto; justify-items: center; gap: 16px; padding-top: 54px }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Живые тропики — выставка экзотических животных в Ишимбае</title>
-  <meta name="description" content="Экзотеррариум «Живые тропики» в ТЦ «Ишимбай» с 28 декабря по 18 января. Более 70 видов животных, ежедневные экскурсии по входному билету.">
+  <meta name="description" content="Экзотеррариум «Живые тропики» в ТЦ «Ишимбай» с 28 декабря по 18 января. Более 50 видов животных, ежедневные экскурсии по входному билету.">
   <meta name="theme-color" content="#6b1b10">
   <link rel="icon" href="/assets/figma/92fce68be426bd14.svg">
   <link rel="preload" href="/fonts/bebas-cyrillic.ttf" as="font" type="font/ttf" crossorigin>
@@ -30,8 +30,9 @@
         <button class="toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
         <nav id="navigation" aria-label="Основное меню">
           <a href="#about">О выставке</a>
-          <a href="#gallery">Живые фотографии</a>
+          <a href="#animals">Что вас жд<span class="yo">ё</span>т</a>
           <a href="#prices">Цены</a>
+          <a href="#reviews">Отзывы</a>
         </nav>
         <a class="date" href="#route">Ишимбай<span>28.12 – 18.01</span></a>
       </header>
@@ -41,6 +42,8 @@
       <div class="scene">
         <img class="chameleon" src="/assets/figma/f95a4c6d0891b016.png" alt="Хамелеон держит в лапе золотой круг" fetchpriority="high">
         <div class="skin" aria-hidden="true"><div data-art="skin"></div></div>
+        <img class="skin-tint" src="/assets/figma/camouflage.webp" alt="" fetchpriority="high">
+        <img class="far-eye-tint" src="/assets/figma/far-eye-tint.webp" alt="" fetchpriority="high">
         <div data-art="gold" aria-hidden="true"></div>
         <div data-art="lettering" role="img" aria-label="коллекция со всех континентов"></div>
       </div>
@@ -60,61 +63,121 @@
       </div>
       <div class="intro">
         <h2 id="about-title"><span>Чем удивить ребёнка</span> <span>на каникулах</span> <span class="red">если нечем заняться?</span></h2>
-        <p class="lead">Отправляйтесь всей семьёй в тропики,<br> не выезжая из Ишимбая.</p>
+        <p class="lead">Отправляйтесь всей семьёй в тропики,<br> не выезжая из Ишимбая</p>
         <p>Можно сто раз пересмотреть смешной ролик про енота.<br> А на сто первый — взять ребёнка за руку и пойти<br> к енотам в гости.</p>
       </div>
       <ul class="facts">
-        <li><strong>70<span>+</span></strong>видов животных</li>
+        <li><strong><span>более</span> 50</strong>видов животных</li>
         <li><strong>Бесплатные экскурсии</strong>каждый день</li>
         <li><strong>До 18 января</strong>в Ишимбае</li>
       </ul>
     </section>
 
-    <section id="gallery" class="wide" aria-labelledby="gallery-title">
-      <div class="gallery-head">
-        <h2 id="gallery-title">Что вас ждёт на выставке</h2>
+    <section id="animals" class="wide" aria-labelledby="animals-title">
+      <div class="animals-head">
+        <h2 id="animals-title">Что вас ждёт на выставке</h2>
         <button class="pill all" aria-haspopup="dialog">Все фотографии <span aria-hidden="true">→</span></button>
       </div>
-      <div class="cards">
-        <article>
-          <button class="photo" aria-label="Открыть фото хамелеона" aria-haspopup="dialog"><img src="/assets/figma/8fd62da2a338edff.png" alt="Пёстрый хамелеон на ветке" loading="lazy"></button>
-          <h3>Хамелеоны</h3>
-          <p>Кто первым заметит хвост среди веток — вы или ребёнок?</p>
-        </article>
-        <article>
-          <button class="photo" aria-label="Открыть фото обезьянки" aria-haspopup="dialog"><img src="/assets/figma/cc86f99ca7d98bea.png" alt="Обезьянка смотрит прямо в объектив" loading="lazy"></button>
-          <h3>Обезьянки</h3>
-          <p>Попробуйте поймать в кадре самую смешную рожицу. Фотографировать можно.</p>
-        </article>
-        <article>
-          <button class="photo" aria-label="Открыть фото енота" aria-haspopup="dialog"><img src="/assets/figma/060fe15cc5d4246c.png" alt="Енот выглядывает из-за ветки" loading="lazy"></button>
-          <h3>Еноты</h3>
-          <p>К ним можно вернуться хоть в третий раз. По выставке вы гуляете в своём темпе.</p>
-        </article>
+      <div class="cards" id="catalog" role="group" aria-label="Животные" tabindex="0"></div>
+      <div class="catalog-controls">
+        <button aria-controls="catalog" aria-label="Предыдущая карточка">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <output></output>
+        <button aria-controls="catalog" aria-label="Следующая карточка">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
       </div>
     </section>
 
     <section id="tours" class="panel" aria-labelledby="tour-title">
       <div class="monkey">
-        <div data-art="shadow" aria-hidden="true"></div>
-        <img src="/assets/figma/0b12fd299769ce11.png" alt="Шимпанзе показывает пальцем на рассказ об экскурсиях" loading="lazy">
+        <img src="/assets/figma/marmoset.png" width="1536" height="1024" alt="Игрунка показывает пальцем на рассказ об экскурсиях" loading="lazy">
       </div>
       <h2 id="tour-title">А погладить можно?</h2>
       <p>Да, некоторых животных можно погладить на экскурсии<br> с разрешения и под присмотром сотрудника.</p>
       <p>Он расскажет, как ухаживают за животными,<br> и ответит на детские «почему».</p>
-      <div class="schedule"><strong>Экскурсии каждый день</strong>По входному билету, без доплаты.</div>
+      <div class="schedule"><strong>Экскурсии каждый день</strong>По входному билету, без доплаты</div>
     </section>
 
     <section id="prices" class="wide" aria-labelledby="prices-title">
-      <h2 id="prices-title"><span>Сколько стоит</span> <span>сходить всей</span> <span>семьёй?</span></h2>
-      <div class="ticket">
+      <h2 id="prices-title">Сколько стоит сходить всей <span>семьей?</span></h2>
+      <article class="ticket" aria-label="Детский и взрослый билеты">
         <dl>
-          <div><dt>Взрослый билет</dt><dd data-price="adult">— ₽</dd></div>
-          <div><dt>Детский билет</dt><dd data-price="child">— ₽</dd></div>
-          <div><dt>Двое взрослых и ребёнок</dt><dd data-price="family">— ₽</dd></div>
+          <div><dt>Детский билет <small>с 3 до 14 лет</small></dt><dd data-price="child">— ₽</dd></div>
+          <div><dt>Взрослый билет <small>с 14 лет</small></dt><dd data-price="adult">— ₽</dd></div>
         </dl>
+        <p>Детям до 4-х лет (0-3 года включительно) - <strong>бесплатно</strong></p>
         <button class="pill purchase" aria-haspopup="dialog">Купить билет</button>
+      </article>
+      <article class="ticket" aria-label="Льготы">
+        <dl>
+          <div><dt>Студентам <small>при наличии соответствующих документов</small></dt><dd data-price="student">— ₽</dd></div>
+          <div><dt>Пенсионерам <small>при наличии соответствующих документов</small></dt><dd data-price="pensioner">— ₽</dd></div>
+        </dl>
+        <p>С льготами для посещения можно<br> ознакомиться <strong>в нашем ВК</strong></p>
+        <button class="pill purchase" aria-haspopup="dialog">Купить билет</button>
+      </article>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Отзывы посетителей</h2>
+      <div class="review-grid">
+        <div>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Анастасия, 1 из 8">
+            <img src="/assets/figma/review1.png" width="933" height="219" alt="" loading="lazy">
+            <span class="review-text"><b>Анастасия</b>19.09 посетили террариум с сыном - это был восторг и у взрослого и у ребенка! Много разных животных , вольеры/клетки просторные и чистые , персонал вежливый и с удовольствием ответит на вопросы о животных, сами животные ухоженные.
+Понравилось , что животных можно покормить и по наблюдать за этим.
+Так же нам очень повезло и сотрудник террариума провел нам экскурсию, и рассказал о животных интересные факты, а так же разрешил некоторых из них погладить ❤️❤️❤️
+Приходим с удовольствием в ваш террариум каждый раз , когда вы приезжаете к нам город ❤️
+Спасибо!</span>
+          </button>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Наталия, 2 из 8">
+            <img src="/assets/figma/review2.png" width="933" height="79" alt="" loading="lazy">
+            <span class="review-text"><b>Наталия</b>Были сегодня на выставке в Атолле (г.Орел). Нам ну очень понравилось. Животные чистые и ухоженные. Попугаи общительные. Игрунка ласковая. Енот -обжорка.</span>
+          </button>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Алиса, 3 из 8">
+            <img src="/assets/figma/review3.png" width="933" height="119" alt="" loading="lazy">
+            <span class="review-text"><b>Алиса</b>Рекомендую к посещению, очень понравилась выставка. Животные хорошие, за ними постоянный уход. Удалось посмотреть даже кормление агам. Сотрудники добрые и отзывчивые, отдельное им спасибо. Фотосессия с питоном получилась просто супер!!!</span>
+          </button>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Viktoriya, 4 из 8">
+            <img src="/assets/figma/review4.png" width="933" height="118" alt="" loading="lazy">
+            <span class="review-text"><b>Viktoriya</b>Сегодня посетили выставку животных в Костроме и получили море положительных эмоций 😍 все животные красивые, ухоженные🫶
+вежливые и внимательные администраторы) сделали много фото, покормили животных, ну и на память распечатали пару фотографий. Всем советую посетить данную выставку ❤️</span>
+          </button>
+        </div>
+        <div>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Анастасия, 5 из 8">
+            <img src="/assets/figma/review5.png" width="775" height="222" alt="" loading="lazy">
+            <span class="review-text"><b>Анастасия</b>Доброго всем времени суток !
+
+Уже не первый раз посещаю данную выставку, жаль что в мой город приезжают редко.
+
+Очень классные животные которые идут на контакт. Очень порадовал плюшевый енот, обезьянки ( которым больше понравился мой маникюр) , а не фрукты, попугаи, которым тоже хотелось внимания. Впервые видела только рождённых бабочек. Всегда слышала только о летающих мышах , а тут можно встретить и собак летающих.😳 Очень классно .
+Огромное спасибо организаторам данной выставки, я и моя доча остались очень довольны и счастливы.
+Отдельное спасибо Игорю, который провел мини экскурсию и много чего интересного рассказал о животных.
+Обязательно посещу снова и буду ждать в наш город. 🦁🦅🦋🕷️🐍🦎🐢🦂🦜🐇
+
+Ещё хочется отметить , что за животными следят и заботятся.👏🏻👍🏻</span>
+          </button>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Katerina, 6 из 8">
+            <img src="/assets/figma/review6.png" width="775" height="102" alt="" loading="lazy">
+            <span class="review-text"><b>Katerina</b>Прекрасная выставка ! Чистые террариумы, ухоженные и активные животные и птицы 🍒
+Есть возможность кормления, здоровые и активные животные и птицы - это главный показатель добросовестного отношение хозяев к своим подопечным )
+
+Замечательное место, советую к посещению 🥰</span>
+          </button>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Ирина, 7 из 8">
+            <img src="/assets/figma/review7.png" width="775" height="96" alt="" loading="lazy">
+            <span class="review-text"><b>Ирина</b>Были сегодня с дочкой) все понравилось) интересные животные - много видов змей, ящерицы прям со всего света, шикарные общительные попугаи) Не утерпели и заказали фото с попугаем - спасибо за такую возможность, фото получилось яркое, дочка довольна😉</span>
+          </button>
+          <button type="button" class="review" aria-haspopup="dialog" aria-label="Прочитать отзыв — Ирина, 8 из 8">
+            <img src="/assets/figma/review8.png" width="775" height="113" alt="" loading="lazy">
+            <span class="review-text"><b>Ирина</b>Хочу поблагодарить за этот день! Бывалые посетители подобных выставок, но такого душевного контакта с животными давно не видели. Очень познавательная программа, спасибо экскурсоводу Игорю. Сотрудники - мастера своего дела, смотрят на животных с такой любовью... Енот Соня - отдельный вид нежности, очень тактильная девочка. Попугаи Оля и Женя - короли драмы, их "страстная" пара рассмешила весь зал. Сын мой гордо носит звание "укротитель крокодила": подержал его и сфотографировался. Я счастлива, что решили сходить. Огромное спасибо за эмоции!</span>
+          </button>
+        </div>
       </div>
+      <button class="read-more" aria-haspopup="dialog">Смотреть больше <span>отзывов</span></button>
     </section>
 
     <section id="route" class="panel" aria-labelledby="route-title">
@@ -136,7 +199,8 @@
   </main>
   <footer class="wide">
     <a class="brand" href="#top">Живые<br><span>тропики</span></a>
-    <nav aria-label="Нижнее меню"><a href="#about">О выставке</a><a href="#gallery">Живые фотографии</a><a href="#prices">Цены</a></nav>
+    <nav aria-label="Нижнее меню"><a href="#about">О выставке</a><a href="#animals">Что вас ждёт</a><a href="#prices">Цены</a>
+          <a href="#reviews">Отзывы</a></nav>
     <a class="date" href="#route">Ишимбай<span>28.12 – 18.01</span></a>
   </footer>
 
@@ -146,6 +210,10 @@
     <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
     <button class="next" aria-label="Следующая фотография">→</button>
   </dialog>
+  <dialog id="reader" aria-label="Отзывы посетителей">
+    <button class="close" aria-label="Закрыть" autofocus>×</button>
+    <div tabindex="0"></div>
+  </dialog>
   <dialog id="sales" aria-labelledby="sales-title">
     <button class="close" aria-label="Закрыть" autofocus>×</button>
     <h2 id="sales-title">Билеты</h2>
@@ -154,5 +222,3 @@
   </dialog>
 </body>
 </html>
-
-

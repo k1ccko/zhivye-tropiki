@@ -1,6 +1,6 @@
-// Суммы в рублях. null означает, что цену ещё не подтвердили.
+// Фрейм 45:2. До согласования границ в 3 и 14 лет продажа отключена.
 export const tickets = {
-  prices: { adult: null, child: null, family: null },
+  prices: { child: 600, adult: 700, student: 600, pensioner: 600 },
   sale: 'pending', // pending | venue | online
   paymentUrl: null, // только подтверждённая HTTPS-ссылка при sale: 'online'
 }
