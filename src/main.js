@@ -1,8 +1,6 @@
-import { animals } from './data/animals.js'
+import { animals, media } from './data/animals.js'
 import './artwork.js'
 import { prepareHeroEye, startHeroMotion } from './hero-motion.js'
-// Optional preview stylesheet and its trial fonts stay outside Git.
-import.meta.glob('./local-fonts.css', { eager: true })
 import { tickets, venue } from './config.js'
 
 const select = selector => document.querySelector(selector)
@@ -14,7 +12,7 @@ async function revealHero() {
   const pending = [
     document.fonts.load('400 64px Bebas', title.textContent),
     document.fonts.load('800 29px Manrope', 'Живые тропики'),
-    document.fonts.load('600 22px Screen', 'Купить билет'),
+    document.fonts.load('600 22px Manrope', 'Купить билет'),
   ]
   // Decode the two actual crossfade layers once. Leave the many decorative
   // SVG filters to the renderer rather than decoding them again as Images.
@@ -99,10 +97,8 @@ for (const field of priceFields) {
   }
 }
 
-if (tickets.sale === 'venue') {
-  sales.querySelector('p').textContent = 'Билеты продаются на кассе выставки.'
-} else if (!incomplete) {
-  sales.querySelector('p').textContent = 'Способ покупки уточняется.'
+for (const clock of document.querySelectorAll('[data-time]')) {
+  clock.textContent = venue[clock.dataset.time]
 }
 sales.querySelector('a').onclick = () => sales.close()
 
@@ -145,13 +141,14 @@ for (const dialog of document.querySelectorAll('dialog')) {
 const viewer = select('#viewer')
 const photo = viewer.querySelector('img')
 const track = select('#catalog')
-for (const { name, description, photo, category } of animals) {
+for (const { name, description, photo, category, crop, galleryPath } of animals) {
   const item = document.createElement('article')
   item.setAttribute('aria-label', category + ' — ' + name)
   const frame = document.createElement(photo ? 'button' : 'div')
   frame.className = 'photo'
+  if (crop) frame.style.setProperty('--crop', crop)
   if (photo) {
-    frame.setAttribute('aria-label', 'Открыть фото — ' + name)
+    frame.setAttribute('aria-label', (galleryPath === photo ? 'Открыть фото — ' : 'Открыть видео — ') + name)
     frame.setAttribute('aria-haspopup', 'dialog')
     const image = new Image()
     image.loading = 'lazy'
@@ -168,35 +165,69 @@ for (const { name, description, photo, category } of animals) {
   track.append(item)
 }
 
-// The trial Screen face maps й and и to the same glyph. Preserve real text
-// and add only the missing breve when that face is available.
-async function restoreBreves() {
-  const faces = await document.fonts.load('700 24px Screen', 'й').catch(() => [])
-  if (!faces.length) return
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-  const nodes = []
-  while (walker.nextNode()) {
-    const node = walker.currentNode
-    if (/[Йй]/.test(node.data) && getComputedStyle(node.parentElement).fontFamily.includes('Screen')) nodes.push(node)
-  }
-  for (const node of nodes) {
-    node.replaceWith(...node.data.split(/([Йй])/).map(part => {
-      if (!/^[Йй]$/.test(part)) return part
-      const letter = document.createElement('span')
-      letter.className = part === 'Й' ? 'breve capital' : 'breve'
-      letter.textContent = part
-      return letter
-    }))
-  }
-}
-restoreBreves()
-
 const [back, forward] = document.querySelectorAll('.catalog-controls button')
 const position = select('.catalog-controls output')
 const slides = [...track.children]
+// Each active card owns its player. Never move a decoded frame to another card.
+let player
+let activeFrame, hovered, playTimer
+const inView = new Set()
+function syncVideo() {
+  // At the last snap there is no way to scroll the last card to the center.
+  const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1
+  const center = track.getBoundingClientRect().left + track.clientWidth * (atEnd ? 1 : .5)
+  const distance = frame => Math.abs(frame.getBoundingClientRect().left + frame.offsetWidth / 2 - center)
+  const next = document.hidden || viewer.open ? null : inView.has(hovered) ? hovered :
+    [...inView].sort((a, b) => distance(a) - distance(b))[0]
+  if (next === activeFrame) return
+  activeFrame = next
+  clearTimeout(playTimer)
+  if (player) {
+    player.pause()
+    player.classList.remove('playing')
+    player.removeAttribute('src')
+    player.load()
+    player.remove()
+    player = null
+  }
+  const video = next && animals[slides.indexOf(next.parentElement)].video
+  if (!video) return
+  playTimer = setTimeout(() => {
+    const clip = document.createElement('video')
+    player = clip
+    clip.muted = clip.defaultMuted = clip.loop = clip.playsInline = true
+    clip.preload = 'none'
+    clip.setAttribute('aria-hidden', 'true')
+    clip.onplaying = () => clip.classList.toggle('playing', !clip.paused)
+    clip.onpause = () => clip.classList.remove('playing')
+    next.append(clip)
+    player.src = import.meta.env.BASE_URL + video
+    player.play().catch(() => {}) // Keep the photo if autoplay is restricted.
+  }, 160)
+}
+const visibility = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.intersectionRatio >= .55) inView.add(entry.target)
+    else inView.delete(entry.target)
+  }
+  syncVideo()
+}, { threshold: .55 })
+for (const slide of slides) {
+  const frame = slide.querySelector('.photo')
+  visibility.observe(frame)
+  frame.onpointerenter = e => {
+    if (e.pointerType === 'mouse') { hovered = frame; syncVideo() }
+  }
+  frame.onpointerleave = () => {
+    if (hovered === frame) { hovered = null; syncVideo() }
+  }
+}
+document.addEventListener('visibilitychange', syncVideo)
+viewer.addEventListener('close', syncVideo)
 const step = () => slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left
 const last = () => Math.round((track.scrollWidth - track.clientWidth) / step())
 function updatePosition() {
+  syncVideo()
   const start = Math.max(0, Math.min(last(), Math.round(track.scrollLeft / step())))
   const end = Math.min(slides.length, start + slides.length - last())
   const label = (end === start + 1 ? end : (start + 1) + '–' + end) + ' / ' + slides.length
@@ -256,22 +287,58 @@ track.addEventListener('click', event => {
 new ResizeObserver(updatePosition).observe(track)
 updatePosition()
 
-const photos = animals.flatMap(({ name, photo, extraPhoto }) =>
-  [photo, extraPhoto].filter(Boolean).map(path => ({ name, path })))
+const movie = viewer.querySelector('video')
+const figure = viewer.querySelector('figure')
+function stopMovie() {
+  if (!movie.hasAttribute('src')) return
+  movie.pause()
+  movie.style.removeProperty('background-image')
+  movie.removeAttribute('src')
+  movie.removeAttribute('poster')
+  movie.load()
+}
+viewer.addEventListener('close', stopMovie)
+movie.addEventListener('playing', () => {
+  if (!movie.paused && movie.readyState >= 2) movie.style.removeProperty('background-image')
+})
+const videos = media.filter(item => item.poster)
+let playlist = media
 let current = 0
 function show(index) {
-  current = (index + photos.length) % photos.length
-  const { name, path } = photos[current]
-  photo.src = import.meta.env.BASE_URL + path
-  photo.alt = name
-  viewer.querySelector('figcaption').textContent = name + ' · ' + (current + 1) + ' / ' + photos.length
+  current = (index + playlist.length) % playlist.length
+  const { name, path, poster } = playlist[current]
+  stopMovie()
+  photo.hidden = Boolean(poster)
+  movie.hidden = !poster
+  viewer.querySelector('figcaption').textContent = name + ' · ' + (current + 1) + ' / ' + playlist.length
   if (!viewer.open) viewer.showModal()
+  syncVideo()
+  if (poster) {
+    photo.removeAttribute('src')
+    movie.muted = true
+    movie.setAttribute('aria-label', name)
+    movie.poster = import.meta.env.BASE_URL + poster
+    movie.style.backgroundImage = 'url("' + movie.poster + '")'
+    movie.src = import.meta.env.BASE_URL + path
+    movie.play().catch(() => {}) // Keep native controls if autoplay is blocked.
+  } else {
+    photo.alt = name
+    photo.src = import.meta.env.BASE_URL + path
+  }
 }
 slides.forEach((slide, i) => {
   const button = slide.querySelector('button')
-  if (button) button.onclick = () => show(photos.findIndex(item => item.path === animals[i].photo))
+  if (button) button.onclick = () => {
+    playlist = media
+    viewer.setAttribute('aria-label', 'Фотографии и видео')
+    show(media.findIndex(item => item.path === animals[i].galleryPath))
+  }
 })
-select('.all').onclick = () => show(0)
+select('.all').onclick = () => {
+  playlist = videos
+  viewer.setAttribute('aria-label', 'Видео с выставки')
+  show(0)
+}
 select('.previous').onclick = () => show(current - 1)
 select('.next').onclick = () => show(current + 1)
 viewer.onkeydown = event => {
@@ -281,13 +348,14 @@ viewer.onkeydown = event => {
 
 let start
 photo.ondragstart = () => false
-photo.onpointerdown = event => {
+figure.onpointerdown = event => {
   if (!event.isPrimary) return
+  if (event.target === movie && event.clientY > movie.getBoundingClientRect().bottom - 52) return
   start = [event.clientX, event.clientY]
-  photo.setPointerCapture(event.pointerId)
+  if (event.target === photo) photo.setPointerCapture(event.pointerId)
 }
-photo.onpointercancel = () => { start = null }
-photo.onpointerup = event => {
+figure.onpointercancel = () => { start = null }
+figure.onpointerup = event => {
   if (!start || !event.isPrimary) return
   const dx = event.clientX - start[0]
   const dy = event.clientY - start[1]

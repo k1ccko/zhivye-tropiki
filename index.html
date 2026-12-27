@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Живые тропики — выставка экзотических животных в Ишимбае</title>
-  <meta name="description" content="Экзотеррариум «Живые тропики» в ТЦ «Ишимбай» с 28 декабря по 18 января. Более 50 видов животных, ежедневные экскурсии по входному билету.">
+  <meta name="description" content="Экзотеррариум «Живые тропики» в ТЦ «Ишимбай» с 28 декабря по 18 января. Ежедневно с 11:00 до 20:00. Касса до 19:30.">
   <meta name="theme-color" content="#6b1b10">
   <link rel="icon" href="/assets/figma/92fce68be426bd14.svg">
   <link rel="preload" href="/fonts/bebas-cyrillic.ttf" as="font" type="font/ttf" crossorigin>
@@ -30,7 +30,7 @@
         <button class="toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
         <nav id="navigation" aria-label="Основное меню">
           <a href="#about">О выставке</a>
-          <a href="#animals">Что вас жд<span class="yo">ё</span>т</a>
+          <a href="#animals">Что вас ждёт</a>
           <a href="#prices">Цены</a>
           <a href="#reviews">Отзывы</a>
         </nav>
@@ -38,16 +38,18 @@
       </header>
       <h1 id="title"><span>Экзотеррариум</span> <span>Живые тропики</span></h1>
       <a class="venue" href="#route">Г. Ишимбай <span>ТЦ “Ишимбай”</span></a>
-      <div class="hours" aria-label="С 09:00 до 21:00"><span>09:00</span><span>21:00</span></div>
+      <div class="hours"><span data-time="opens">11:00</span><span data-time="closes">20:00</span>
+        <small>Ежедневно<br>Касса до <time data-time="salesEnd">19:30</time></small>
+      </div>
       <div class="scene">
-        <img class="chameleon" src="/assets/figma/f95a4c6d0891b016.png" alt="Хамелеон держит в лапе золотой круг" fetchpriority="high">
+        <img class="chameleon" src="/assets/figma/f95a4c6d0891b016.webp" alt="Хамелеон держит в лапе золотой круг" fetchpriority="high">
         <div class="skin" aria-hidden="true"><div data-art="skin"></div></div>
         <img class="skin-tint" src="/assets/figma/camouflage.webp" alt="" fetchpriority="high">
         <img class="far-eye-tint" src="/assets/figma/far-eye-tint.webp" alt="" fetchpriority="high">
         <div data-art="gold" aria-hidden="true"></div>
         <div data-art="lettering" role="img" aria-label="коллекция со всех континентов"></div>
       </div>
-      <a href="#prices" class="hero-buy"><span>Купить билет</span><i data-art="button" aria-hidden="true"></i></a>
+      <a href="#prices" class="hero-buy"><span>Купить билет</span></a>
     </section>
 
     <section id="about" aria-labelledby="about-title">
@@ -55,11 +57,11 @@
       <div class="paper"></div>
       <a class="down" href="#about" aria-label="Перейти к рассказу о выставке"><i></i><i></i><i></i></a>
       <div data-art="arrows" aria-hidden="true"></div>
-      <img class="vine" alt="" src="/assets/figma/0119a0f51b428255.png">
+      <img class="vine" alt="" src="/assets/figma/0119a0f51b428255.webp">
       <div class="raccoon">
         <div class="reflection" aria-hidden="true"><i></i><i></i></div>
         <div data-art="feet" aria-hidden="true"></div>
-        <img loading="lazy" src="/assets/figma/7c1a3e5640d0074f.png" alt="Енот стоит на задних лапках">
+        <img loading="lazy" src="/assets/figma/7c1a3e5640d0074f.webp" alt="Енот стоит на задних лапках">
       </div>
       <div class="intro">
         <h2 id="about-title"><span>Чем удивить ребёнка</span> <span>на каникулах</span> <span class="red">если нечем заняться?</span></h2>
@@ -68,15 +70,21 @@
       </div>
       <ul class="facts">
         <li><strong><span>более</span> 50</strong>видов животных</li>
-        <li><strong>Бесплатные экскурсии</strong>каждый день</li>
+        <li><strong>Экскурсии</strong>для групп от 10 человек</li>
         <li><strong>До 18 января</strong>в Ишимбае</li>
       </ul>
     </section>
 
+    <aside class="wide giveaway" aria-label="Розыгрыш билетов">
+      <div><strong>Разыгрываем билеты на выставку!</strong>
+        <p>Участвуйте в розыгрыше в нашей группе ВКонтакте</p></div>
+      <a class="pill" href="https://vk.ru/zhivie_tropiki" target="_blank" rel="noopener noreferrer">Участвовать</a>
+    </aside>
+
     <section id="animals" class="wide" aria-labelledby="animals-title">
       <div class="animals-head">
         <h2 id="animals-title">Что вас ждёт на выставке</h2>
-        <button class="pill all" aria-haspopup="dialog">Все фотографии <span aria-hidden="true">→</span></button>
+        <button class="pill all" aria-haspopup="dialog">Посмотреть видео <span aria-hidden="true">→</span></button>
       </div>
       <div class="cards" id="catalog" role="group" aria-label="Животные" tabindex="0"></div>
       <div class="catalog-controls">
@@ -92,30 +100,30 @@
 
     <section id="tours" class="panel" aria-labelledby="tour-title">
       <div class="monkey">
-        <img src="/assets/figma/marmoset.png" width="1536" height="1024" alt="Игрунка показывает пальцем на рассказ об экскурсиях" loading="lazy">
+        <img src="/assets/figma/marmoset.webp" width="1536" height="1024" alt="Игрунка показывает пальцем на рассказ об экскурсиях" loading="lazy">
       </div>
-      <h2 id="tour-title">А погладить можно?</h2>
-      <p>Да, некоторых животных можно погладить на экскурсии<br> с разрешения и под присмотром сотрудника.</p>
-      <p>Он расскажет, как ухаживают за животными,<br> и ответит на детские «почему».</p>
-      <div class="schedule"><strong>Экскурсии каждый день</strong>По входному билету, без доплаты</div>
+      <h2 id="tour-title">Знакомство с животными</h2>
+      <p>Сотрудники экзотеррариума рассказывают о животных во время кормления.</p>
+      <p>Послушать рассказ можно и во время демонстрации животных для фотосессий.</p>
+      <div class="schedule"><strong>Экскурсии</strong>Для организованных групп от 10 человек</div>
     </section>
 
     <section id="prices" class="wide" aria-labelledby="prices-title">
       <h2 id="prices-title">Сколько стоит сходить всей <span>семьей?</span></h2>
       <article class="ticket" aria-label="Детский и взрослый билеты">
         <dl>
-          <div><dt>Детский билет <small>с 3 до 14 лет</small></dt><dd data-price="child">— ₽</dd></div>
+          <div><dt>Детский билет <small>от 3 до 13 лет включительно</small></dt><dd data-price="child">— ₽</dd></div>
           <div><dt>Взрослый билет <small>с 14 лет</small></dt><dd data-price="adult">— ₽</dd></div>
         </dl>
-        <p>Детям до 4-х лет (0-3 года включительно) - <strong>бесплатно</strong></p>
+        <p>Детям до 3 лет — <strong>бесплатно</strong></p>
         <button class="pill purchase" aria-haspopup="dialog">Купить билет</button>
       </article>
       <article class="ticket" aria-label="Льготы">
         <dl>
-          <div><dt>Студентам <small>при наличии соответствующих документов</small></dt><dd data-price="student">— ₽</dd></div>
-          <div><dt>Пенсионерам <small>при наличии соответствующих документов</small></dt><dd data-price="pensioner">— ₽</dd></div>
+          <div><dt>Студентам <small>при предъявлении документов</small></dt><dd data-price="student">— ₽</dd></div>
+          <div><dt>Пенсионерам <small>при предъявлении документов</small></dt><dd data-price="pensioner">— ₽</dd></div>
         </dl>
-        <p>С льготами для посещения можно<br> ознакомиться <strong>в нашем ВК</strong></p>
+        <p>С льготами для посещения можно<br> ознакомиться <strong><a href="https://vk.ru/zhivie_tropiki" target="_blank" rel="noopener noreferrer">в нашем ВК</a></strong></p>
         <button class="pill purchase" aria-haspopup="dialog">Купить билет</button>
       </article>
     </section>
@@ -184,7 +192,7 @@
       <div class="address">
         <h2 id="route-title"><span>В Ишимбае</span> <span class="red">до 18 января</span></h2>
         <address><strong>ТЦ «Ишимбай»</strong>ул. Стахановская, 92</address>
-        <p>28 декабря — 18 января <span>·</span> 09:00–21:00</p>
+        <p>28 декабря — 18 января<br>Ежедневно с <time data-time="opens">11:00</time> до <time data-time="closes">20:00</time><br>Касса до <time data-time="salesEnd">19:30</time></p>
         <div class="actions">
           <a class="pill directions" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
           <a class="pill pale" href="#prices">Купить билет</a>
@@ -196,6 +204,22 @@
         <span class="pin"></span><span class="label">ТЦ «Ишимбай»<small>Стахановская, 92</small></span>
       </a>
     </section>
+    <aside class="wide contacts" aria-label="Контакты">
+      <strong>Контакты выставки</strong>
+      <div class="socials">
+        <a href="https://vk.ru/zhivie_tropiki" target="_blank" rel="noopener noreferrer" aria-label="Живые тропики во ВКонтакте">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 1C4 1 1 4 1 16s3 15 15 15 15-3 15-15S28 1 16 1Z"/>
+            <path fill="var(--wine)" d="M5 9.5h3.8c.3 5.2 2.5 8.2 5 8.9V9.5h3.6v5.1c2.4-.3 4.7-3 5.4-5.1h3.6c-.6 2.7-3 5.5-5 6.6 2 .9 4.8 3.3 5.8 6.6h-4c-.8-2.2-3-4.4-5.8-4.7v4.7C9.9 22.7 5.6 17.6 5 9.5Z"/>
+          </svg>
+        </a>
+        <span role="img" aria-label="MAX пока недоступен" title="MAX пока недоступен">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill-rule="evenodd" d="M16 1C7.6 1 1 7.3 1 15.6c0 3.5 1.1 5.8 1.5 8.4.4 2.2-.2 4.3.8 5.2 1.2 1.2 4.4.5 6.4-.4A15 15 0 1 0 16 1Zm.2 6.8a8.3 8.3 0 1 1-4.7 15.1l-2.8 1 .1-3.1a9.5 9.5 0 0 1-1-4.7 8.3 8.3 0 0 1 8.4-8.3Z"/>
+          </svg>
+        </span>
+      </div>
+    </aside>
   </main>
   <footer class="wide">
     <a class="brand" href="#top">Живые<br><span>тропики</span></a>
@@ -204,11 +228,11 @@
     <a class="date" href="#route">Ишимбай<span>28.12 – 18.01</span></a>
   </footer>
 
-  <dialog id="viewer" aria-label="Живые фотографии">
+  <dialog id="viewer" aria-label="Фотографии и видео">
     <button class="close" aria-label="Закрыть" autofocus>×</button>
-    <button class="previous" aria-label="Предыдущая фотография">←</button>
-    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-    <button class="next" aria-label="Следующая фотография">→</button>
+    <button class="previous" aria-label="Назад">←</button>
+    <figure><img alt=""><video hidden controls muted playsinline preload="none"></video><figcaption aria-live="polite"></figcaption></figure>
+    <button class="next" aria-label="Вперёд">→</button>
   </dialog>
   <dialog id="reader" aria-label="Отзывы посетителей">
     <button class="close" aria-label="Закрыть" autofocus>×</button>
@@ -217,7 +241,13 @@
   <dialog id="sales" aria-labelledby="sales-title">
     <button class="close" aria-label="Закрыть" autofocus>×</button>
     <h2 id="sales-title">Билеты</h2>
-    <p>Цены и способ покупки уточняются.</p>
+    <p>Ежедневно с <time data-time="opens">11:00</time> до <time data-time="closes">20:00</time>.<br>Билеты в кассе до <time data-time="salesEnd">19:30</time>.</p>
+    <ul class="sales-prices">
+      <li>Взрослые с 14 лет <b data-price="adult"></b></li>
+      <li>Дети от 3 до 13 лет включительно <b data-price="child"></b></li>
+      <li>Дети до 3 лет <b>Бесплатно</b></li>
+      <li>Студенты и пенсионеры при предъявлении документов <b data-price="student"></b></li>
+    </ul>
     <a href="#route" class="pill">Как добраться</a>
   </dialog>
 </body>
