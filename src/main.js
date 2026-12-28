@@ -5,6 +5,11 @@ import { tickets, venue } from './config.js'
 
 const select = selector => document.querySelector(selector)
 const title = select('#title')
+const scene = select('.scene')
+const photoReady = select('.chameleon').decode().then(() => {
+  scene.classList.add('photo-ready')
+  return true
+}, () => false)
 async function revealHero() {
   const splash = select('.splash')
   if (!splash) return
@@ -14,22 +19,28 @@ async function revealHero() {
     document.fonts.load('800 29px Manrope', 'Живые тропики'),
     document.fonts.load('600 22px Manrope', 'Купить билет'),
   ]
-  // Decode the two actual crossfade layers once. Leave the many decorative
-  // SVG filters to the renderer rather than decoding them again as Images.
-  for (const img of document.querySelectorAll('.scene img, img.vine')) {
-    pending.push(img.decode())
-  }
+  let colorsReady = false
+  pending.push(photoReady, select('img.vine').decode(),
+    Promise.all([select('.skin-tint').decode(), select('.far-eye-tint').decode()])
+      .then(() => { colorsReady = true }))
   const desktop = matchMedia('(min-width: 901px)').matches
+  let skinMask
   for (const node of document.querySelectorAll('.sky, .skin, .down i')) {
     const style = getComputedStyle(node, desktop && node.matches('.sky') ? '::before' : null)
     for (const value of [style.backgroundImage, style.maskImage || style.webkitMaskImage]) {
-      for (const match of (value || '').matchAll(/url\(["']?([^"')]+)["']?\)/g)) urls.add(match[1])
+      for (const match of (value || '').matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+        urls.add(match[1])
+        if (desktop && node.matches('.skin')) skinMask = match[1]
+      }
     }
   }
+  let maskReady = !skinMask
   for (const url of urls) {
     const image = new Image()
     image.src = url
-    pending.push(image.decode())
+    pending.push(image.decode().then(() => {
+      if (url === skinMask) maskReady = true
+    }))
   }
   let timeout
   await Promise.race([
@@ -39,7 +50,8 @@ async function revealHero() {
   clearTimeout(timeout)
 
   // Allow the compositor to prepare the first frame behind the cover.
-  const eye = prepareHeroEye()
+  const eye = colorsReady && maskReady && splash.isConnected ? prepareHeroEye() : null
+  if (eye) scene.classList.add('tint-ready')
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
   splash.classList.add('ready')
   await Promise.allSettled(splash.getAnimations().map(animation => animation.finished))
@@ -47,7 +59,7 @@ async function revealHero() {
   return eye
 }
 revealHero().catch(() => select('.splash')?.remove()).then(eye => {
-  startHeroMotion(eye)
+  startHeroMotion(eye, photoReady)
   for (const img of document.querySelectorAll('img[data-deferred]')) {
     img.src = img.dataset.deferred
     img.removeAttribute('data-deferred')

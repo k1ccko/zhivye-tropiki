@@ -11,6 +11,7 @@ function dataUrl(path) {
 }
 
 const css = read('src/style.css').replace(/url\((\/[^)]+)\)/g, (_, file) => 'url("' + dataUrl(file) + '")')
+  .replace('./chameleon-preview.webp?inline', 'data:image/webp;base64,' + readFileSync('src/chameleon-preview.webp').toString('base64'))
 const art = read('src/artwork.js')
 const images = Object.fromEntries([...art.matchAll(/[\x22'](\w+\.(?:svg|webp))[\x22']/g)]
   .map(([, file]) => [file, dataUrl('/assets/figma/' + file)]))

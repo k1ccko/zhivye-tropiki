@@ -2,6 +2,16 @@
 // Sample only the convex part of the turret. Its rim, lids and all surrounding
 // scales stay in the underlying photo. No painted pupil or replacement eye.
 function eyeSurface(image) {
+  if (!image.parentElement.classList.contains('photo-ready')) return
+  try {
+    return createEyeSurface(image)
+  } catch {
+    // Safari can refuse a canvas allocation or a readback under memory pressure.
+    return
+  }
+}
+
+function createEyeSurface(image) {
   const size = 128
   const canvas = document.createElement('canvas')
   canvas.className = 'eye-detail'
@@ -36,9 +46,14 @@ function eyeSurface(image) {
     }
   }
 
-  function paint(yaw, pitch) {
-    // At rest let the photograph show through at its native sharpness.
-    canvas.style.opacity = Math.min(1, Math.hypot(yaw, pitch) / .028)
+  let valid = false
+  let failed = false
+  function disable() {
+    failed = true
+    canvas.remove()
+  }
+  canvas.addEventListener('contextlost', disable)
+  function draw(yaw, pitch) {
     // Inverse yaw and pitch. The source faces the opposite way on screen.
     const sx = Math.sin(yaw), cx = Math.cos(yaw)
     const sy = Math.sin(pitch), cy = Math.cos(pitch)
@@ -56,6 +71,28 @@ function eyeSurface(image) {
     }
     ctx.putImageData(frame, 0, 0)
   }
+  function paint(yaw, pitch) {
+    if (failed) return false
+    try {
+      draw(yaw, pitch)
+      // Verify actual output once, off-DOM. A blank source can otherwise
+      // become an opaque black disc when the mesh supplies its own alpha.
+      if (!valid) {
+        const iris = ctx.getImageData(32, 32, 64, 64).data
+        let lit = 0
+        for (let i = 0; i < iris.length; i += 4) {
+          if (iris[i + 3] > 200 && iris[i] + iris[i + 1] + iris[i + 2] > 120) lit++
+        }
+        if (lit < 256) return false
+        valid = true
+      }
+      canvas.style.opacity = Math.min(1, Math.hypot(yaw, pitch) / .028)
+      return true
+    } catch {
+      disable()
+      return false
+    }
+  }
   return { canvas, paint }
 }
 
@@ -72,13 +109,14 @@ function prepareIvy(image) {
 }
 
 function positionEye(eye, image, desktop, yaw, pitch) {
+  if (!eye.paint(yaw, pitch)) return false
   // Desktop has a second copy of the photo below the colour grading.
   const parent = desktop ? document.querySelector('[data-art="skin"]') : image.parentElement
   if (eye.canvas.parentElement !== parent) {
     if (desktop) parent.prepend(eye.canvas)
     else image.after(eye.canvas)
   }
-  eye.paint(yaw, pitch)
+  return true
 }
 
 const initialYaw = -.13, initialPitch = .245
@@ -87,11 +125,10 @@ export function prepareHeroEye() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const image = document.querySelector('.chameleon')
   const eye = eyeSurface(image)
-  if (eye) positionEye(eye, image, matchMedia('(min-width: 901px)').matches, initialYaw, initialPitch)
-  return eye
+  if (eye && positionEye(eye, image, matchMedia('(min-width: 901px)').matches, initialYaw, initialPitch)) return eye
 }
 
-export function startHeroMotion(eye) {
+export function startHeroMotion(eye, photoReady) {
   const hero = document.querySelector('.hero')
   const image = hero.querySelector('.chameleon')
   const ivy = document.querySelector('img.vine')
@@ -99,7 +136,9 @@ export function startHeroMotion(eye) {
   const desktop = matchMedia('(min-width: 901px)')
   const touch = matchMedia('(hover: none), (pointer: coarse)')
   let branch, timer, raf, visible = true, running = false
-  let opening = !reduced.matches && scrollY < hero.offsetHeight
+  let opening = hero.querySelector('.scene').classList.contains('tint-ready') &&
+    !reduced.matches && scrollY < hero.offsetHeight
+  let attempted = !reduced.matches && image.parentElement.classList.contains('photo-ready')
   let lastPointer
   let yaw = 0, pitch = 0, lastTime = 0, goalX = 0, goalY = 0
 
@@ -110,7 +149,11 @@ export function startHeroMotion(eye) {
     yaw += (goalX - yaw) * blend
     pitch += (goalY - pitch) * blend
     const done = Math.abs(goalX - yaw) + Math.abs(goalY - pitch) < .001
-    eye.paint(done ? goalX : yaw, done ? goalY : pitch)
+    if (!eye.paint(done ? goalX : yaw, done ? goalY : pitch)) {
+      eye = null
+      raf = 0
+      return
+    }
     raf = done ? 0 : requestAnimationFrame(animate)
   }
   function gaze(x, y) {
@@ -165,20 +208,29 @@ export function startHeroMotion(eye) {
       branch = null
     } else if (!reduced.matches) {
       if (!branch && ivy.naturalWidth) branch = prepareIvy(ivy)
-      if (!eye && image.naturalWidth) eye = eyeSurface(image)
+      if (!attempted && image.parentElement.classList.contains('photo-ready')) {
+        attempted = true
+        eye = eyeSurface(image)
+      }
     }
     branch?.classList.toggle('resting', !running)
     if (!eye) return
     if (!running) return eye.canvas.remove()
     yaw = opening ? initialYaw : 0
     pitch = opening ? initialPitch : 0
-    if (!opening || !eye.canvas.isConnected) positionEye(eye, image, desktop.matches, yaw, pitch)
+    if (!opening || !eye.canvas.isConnected) {
+      if (!positionEye(eye, image, desktop.matches, yaw, pitch)) {
+        eye = null
+        return
+      }
+    }
     if (!opening && touch.matches) timer = setTimeout(glance, 3000 + Math.random() * 3000)
   }
   hero.addEventListener('pointermove', follow, { passive: true })
   hero.addEventListener('pointerleave', reset)
   for (const media of [desktop, touch, reduced]) media.addEventListener('change', sync)
-  for (const img of [image, ivy]) if (!img.complete) img.addEventListener('load', sync, { once: true })
+  if (!ivy.complete) ivy.addEventListener('load', sync, { once: true })
+  if (!attempted) photoReady.then(ready => { if (ready) sync() })
   document.addEventListener('visibilitychange', sync)
   sync()
   if (opening) {

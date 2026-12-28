@@ -175,9 +175,14 @@ h1 span + span { margin-top: calc(-31 * var(--u)); font-size: .9908em; letter-sp
 }
 .hours span:first-child::after, .hours span + span::before { content: ""; flex: 1; height: .03em; background: currentColor }
 .hours::after { opacity: .2; background-image: url(/assets/figma/4e53c0426e8c2ad7.svg) }
-.chameleon, .skin-tint, .skin::before, .skin > div::before {
+.scene::before, .chameleon, .skin-tint, .skin::before, .skin > div::before {
   position: absolute; width: 2002.5em; height: 1335em; top: 153em; left: 589em; transform: scaleX(-1);
 }
+/* Independent of the full-size photo request, including on the timeout path. */
+.scene:not(.photo-ready)::before {
+  content: ""; background: url(./chameleon-preview.webp?inline) center/100% 100% no-repeat;
+}
+.scene:not(.photo-ready) :is(.chameleon, .skin) { visibility: hidden }
 .skin {
   transform: scaleX(-1); transform-origin: 1590.25em center;
   mask: url(/assets/figma/skin-alpha.webp) 589em 153em/2002.5em 1335em no-repeat;
@@ -271,7 +276,7 @@ h2 { transform-origin: left top; width: max-content }
 .far-eye-tint { position: absolute; left: 1046.62em; top: 345.95em; width: 92.56em; height: 164.27em; transform: scaleX(-1); pointer-events: none }
 @media (prefers-reduced-motion: no-preference) {
   .awaiting-reveal:not(:focus-within) { opacity: 0 }
-  .hero:not(.introduced) :is(.skin-tint, .far-eye-tint) {
+  .hero:not(.introduced) .scene.tint-ready :is(.skin-tint, .far-eye-tint) {
     display: block;
     /* Mask and colour are baked into the transparent overlay. The original
        photo stays opaque underneath, including the eye and the branch. */
@@ -280,7 +285,7 @@ h2 { transform-origin: left top; width: max-content }
   /* Tint the eye in place rather than putting a static iris above the moving
      canvas. The small feathered colour layer keeps the real pupil and texture
      visible, and uses the exact same timeline as the body. */
-  .hero:not(.introduced) .scene::after {
+  .hero:not(.introduced) .scene.tint-ready::after {
     content: ""; position: absolute; pointer-events: none;
     /* Match the eye opening in camouflage.webp. Finish the feather
        inside the box so no straight edge can clip the tint. */
@@ -798,12 +803,12 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
   .sky::before, .sky [data-art="sky"] { display: none }
   .hero { background: radial-gradient(ellipse at 100% 53%, #ffad63, #b6441e 54%, #6b1b10 94%) }
   h1 {
-    left: 5%; right: 5%; top: 100px; font-size: min(17.6cqw, 107px);
-    line-height: .87; letter-spacing: -.032em; font-synthesis: none;
+    left: 6.8%; right: 6.8%; top: 100px; font-size: min(16.65cqw, 107px);
+    line-height: .93; letter-spacing: -.012em; font-synthesis: none;
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
   h1 span, h1 span + span {
-    width: max-content; margin: 0;
+    width: max-content; margin: 0; letter-spacing: inherit;
     background-image: linear-gradient(90deg, #f8d5be, white 36%);
     -webkit-background-clip: text;
   }
@@ -920,7 +925,7 @@ figcaption { font-size: 18px; font-weight: 700; padding-top: 16px }
 }
 @media (min-width: 600px) and (max-width: 900px) {
   .hero { height: 940px }
-  h1 { font-size: min(17vw, 107px) }
+  h1 { font-size: min(16.65vw, 107px) }
   .hero-buy { bottom: 9% }
   .scene { left: calc(50% - 1050em) }
   .intro h2 { font-size: 9vw }
